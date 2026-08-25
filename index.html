@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Royal Priesthood Tabernacle</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080808;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: #050505;
+            color: #d4af37;
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        header p {
+            color: white;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 5px;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 600px;
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+                url("images/church1.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            color: white;
+            padding: 30px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h2 {
+            color: #d4af37;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4af37;
+            color: #050505;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        section h2 {
+            color: #d4af37;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .dark-section {
+            background: #101010;
+            color: white;
+        }
+
+        .light-section {
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        .content {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* VISION */
+        .vision-box {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            background: #151515;
+            border-left: 4px solid #d4af37;
+            border-radius: 8px;
+        }
+
+        .vision-box p {
+            font-size: 18px;
+        }
+
+        /* CARDS */
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            color: #222;
+            padding: 25px;
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            color: #b8860b;
+            margin-bottom: 10px;
+        }
+
+        /* MISSION */
+        .mission-list {
+            max-width: 800px;
+            margin: auto;
+            text-align: left;
+        }
+
+        .mission-list p {
+            margin: 12px 0;
+            font-size: 17px;
+        }
+
+        /* VALUES */
+        .value-card {
+            background: #151515;
+            color: white;
+            border: 1px solid #d4af37;
+        }
+
+        .value-card h3 {
+            color: #d4af37;
+        }
+
+        /* SCRIPTURE */
+        .scripture {
+            background:
+                linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                url("images/church2.jpg");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .scripture-text {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .scripture-text h3 {
+            color: #d4af37;
+            font-size: 28px;
+        }
+
+        .scripture-text p {
+            font-size: 20px;
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* PROGRAM */
+        .program-card {
+            max-width: 600px;
+            margin: auto;
+            background: #151515;
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            border: 2px solid #d4af37;
+        }
+
+        .program-card h3 {
+            color: #d4af37;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .program-card p {
+            margin: 10px 0;
+        }
+
+        /* GALLERY */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .gallery img {
+            width: 300px;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #d4af37;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #050505;
+            color: white;
+        }
+
+        .contact h2 {
+            color: #d4af37;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #d4af37;
+        }
+
+        footer strong {
+            color: #d4af37;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+
+            .hero {
+                min-height: 520px;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero h3 {
+                font-size: 20px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            .gallery img {
+                width: 100%;
+                height: 250px;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <img src="images/logo.jpg"
+             alt="Royal Priesthood Tabernacle Logo"
+             class="logo">
+
+        <h1>The Royal Priesthood Tabernacle</h1>
+
+        <p>🔥 Flames of Fire 🔥</p>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#vision">Vision</a>
+            <a href="#mission">Mission</a>
+            <a href="#program">Programs</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h2>🔥 Flames of Fire 🔥</h2>
+
+            <h3>Raising Kings and Priests</h3>
+
+            <p>
+                Welcome to The Royal Priesthood Tabernacle,
+                a place where believers are raised to walk
+                in royal identity and carry the fire of revival.
+            </p>
+
+            <a href="#about" class="btn">
+                Discover More
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="light-section" id="about">
+
+        <h2>About Us</h2>
+
+        <div class="content">
+
+            <p>
+                The Royal Priesthood Tabernacle – Flames of Fire
+                exists to raise consecrated believers who walk
+                in their royal identity, carry the fire of the
+                Holy Spirit and impact their generation through
+                the power of God's Word.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- VISION -->
+    <section class="dark-section" id="vision">
+
+        <h2>🌍 Our Vision</h2>
+
+        <div class="vision-box">
+
+            <p>
+                To raise a generation of consecrated believers
+                who walk in royal identity, manifest the fire
+                of the Holy Spirit, and influence nations
+                through the power of God's Word.
+            </p>
+
+            <br>
+
+            <p>
+                <strong>Raising kings and priests who carry
+                the fire of revival to the nations.</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISSION -->
+    <section class="light-section" id="mission">
+
+        <h2>🎯 Our Mission</h2>
+
+        <div class="mission-list">
+
+            <p>🔥 Proclaim the undiluted Word of God with power and clarity.</p>
+
+            <p>🔥 Ignite spiritual revival through prayer, worship, and the ministry of the Holy Spirit.</p>
+
+            <p>🔥 Equip believers to understand their royal priesthood identity in Christ.</p>
+
+            <p>🔥 Train leaders who will impact communities, cities, and nations.</p>
+
+            <p>🔥 Demonstrate the love and power of God through outreach and service.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CORE VALUES -->
+    <section class="dark-section">
+
+        <h2>🔥 Our Core Values</h2>
+
+        <div class="cards">
+
+            <div class="card value-card">
+                <h3>🔥 Holiness & Consecration</h3>
+                <p>Living a life dedicated to God.</p>
+            </div>
+
+            <div class="card value-card">
+                <h3>📖 Sound Doctrine</h3>
+                <p>Standing firmly on God's Word.</p>
+            </div>
+
+            <div class="card value-card">
+                <h3>🙏 Prayer & Revival</h3>
+                <p>Building a culture of prayer and spiritual revival.</p>
+            </div>
+
+            <div class="card value-card">
+                <h3>👑 Leadership Development</h3>
+                <p>Raising leaders who influence their generation.</p>
+            </div>
+
+            <div class="card value-card">
+                <h3>🌍 Global Impact</h3>
+                <p>Taking the message of Christ to the nations.</p>
+            </div>
+
+            <div class="card value-card">
+                <h3>🤝 Integrity & Accountability</h3>
+                <p>Serving with honesty, responsibility and excellence.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANCHOR SCRIPTURE -->
+    <section class="scripture">
+
+        <div class="scripture-text">
+
+            <h2>📖 Anchor Scripture</h2>
+
+            <h3>Revelation 5:10</h3>
+
+            <p>
+                "And hast made us unto our God kings and priests:
+                and we shall reign on the earth."
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRAM -->
+    <section class="light-section" id="program">
+
+        <h2>🔥 Weekly Program</h2>
+
+        <div class="program-card">
+
+            <h3>Flames of Fire</h3>
+
+            <p>📅 <strong>Every Saturday</strong></p>
+
+            <p>⏰ <strong>12:00 PM</strong></p>
+
+            <p>
+                📍 <strong>Felele, after Unique Hotel,
+                behind Gamji Clinic, Abigail Lodge.</strong>
+            </p>
+
+            <br>
+
+            <p>
+                Come and experience a time of prayer,
+                worship, God's Word and fellowship.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- GALLERY -->
+    <section class="dark-section" id="gallery">
+
+        <h2>📸 Our Gallery</h2>
+
+        <p>Moments from The Royal Priesthood Tabernacle.</p>
+
+        <div class="gallery">
+
+            <img src="images/church1.jpg"
+                 alt="Church fellowship">
+
+            <img src="images/church2.jpg"
+                 alt="Church members">
+
+            
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <h2>📞 Contact Us</h2>
+
+        <p>
+            The Royal Priesthood Tabernacle
+        </p>
+
+        <p>
+            🔥 Flames of Fire
+        </p>
+
+        <br>
+
+        <p>
+            📍 Felele, after Unique Hotel,
+            behind Gamji Clinic, Abigail Lodge.
+        </p>
+
+        <br>
+
+        <p>
+            👑 Raising Kings and Priests
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 <strong>The Royal Priesthood Tabernacle</strong>
+        </p>
+
+        <p>
+            Flames of Fire 🔥 | Raising Kings and Priests
+        </p>
+
+    </footer>
+
+</body>
+</html> 
